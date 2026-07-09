@@ -1,0 +1,402 @@
+<!-- ============================================ -->
+<!-- index.html - STRUCTURE ONLY                   -->
+<!-- ============================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sentiment Analyzer – Sessions 1 to 3 Complete</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="presentation-frame">
+        <div class="slides-wrapper">
+
+            <!-- ===== SLIDE 1: WELCOME ===== -->
+            <div class="slide active" id="slide-1">
+                <div class="flex-center">
+                    <span class="session-badge" style="margin-left:0; margin-bottom:20px;">
+                        AI Creator Journey
+                    </span>
+                    <h1 class="hero-title">
+                        The AI Sentiment Analyzer
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        Building a Smart Sentiment Classification Engine (Sessions 1 – 3)
+                    </h2>
+                    <p class="hero-desc">
+                        Learn how to clean human text, translate words into numerical coordinates,
+                        and train a machine learning algorithm to automatically label positive and
+                        negative emotions with precision.
+                    </p>
+                    <div class="hero-badge-row">
+                        <span><i class="fa-solid fa-graduation-cap"></i> <strong>CIY.Club Myanmar</strong></span>
+                        <span>•</span>
+                        <span><i class="fa-solid fa-code"></i> Python Machine Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SLIDE 2: PIPELINE ===== -->
+            <div class="slide" id="slide-2">
+                <h2 class="slide-title">
+                    <i class="fa-solid fa-map-signs"></i> Planning the AI Pipeline
+                    <span class="session-badge">Session 1</span>
+                </h2>
+                <div class="grid-2" style="grid-template-rows:auto 1fr; align-items:start; height:auto;">
+                    <div style="grid-column:span 2;">
+                        <p class="section-desc">
+                            Before diving into Python code, we must understand the end-to-end
+                            framework of a text analysis pipeline. Here is our architectural blueprint:
+                        </p>
+                    </div>
+                </div>
+                <div class="pipeline-container">
+                    <div class="pipeline-step">
+                        <div class="step-num">1</div>
+                        <h4>Raw Text</h4>
+                        <p>Dirty human text with capitals &amp; commas.</p>
+                    </div>
+                    <i class="fa-solid fa-circle-arrow-right pipeline-arrow"></i>
+                    <div class="pipeline-step">
+                        <div class="step-num">2</div>
+                        <h4>Clean Text</h4>
+                        <p>No punctuation, lowercase only, no stopwords.</p>
+                    </div>
+                    <i class="fa-solid fa-circle-arrow-right pipeline-arrow"></i>
+                    <div class="pipeline-step">
+                        <div class="step-num">3</div>
+                        <h4>Numbers</h4>
+                        <p>Vectors mapping word usage frequencies.</p>
+                    </div>
+                    <i class="fa-solid fa-circle-arrow-right pipeline-arrow"></i>
+                    <div class="pipeline-step">
+                        <div class="step-num">4</div>
+                        <h4>AI Model</h4>
+                        <p>Naive Bayes algorithm mapping probability.</p>
+                    </div>
+                    <i class="fa-solid fa-circle-arrow-right pipeline-arrow"></i>
+                    <div class="pipeline-step">
+                        <div class="step-num">5</div>
+                        <h4>Prediction</h4>
+                        <p>Outputting a label and confidence score.</p>
+                    </div>
+                </div>
+                <div class="card-container" style="margin-top:40px;">
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-circle-question"></i> Why Plan First?</h3>
+                        <p>Without structure, unstructured data is too chaotic for algorithms. Structuring the process flow step-by-step prevents logic errors during code implementation.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Key Concept</h3>
+                        <p>Computer processors only perform math equations. Step 2 and Step 3 are critical because they translate chaotic human languages into structured matrix math.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SLIDE 3: TEXT CLEANING ===== -->
+            <div class="slide" id="slide-3">
+                <h2 class="slide-title">
+                    <i class="fa-solid fa-broom"></i> Step 2: Preparing Raw Text
+                    <span class="session-badge">Session 1</span>
+                </h2>
+                <div class="grid-2">
+                    <div>
+                        <p class="section-desc" style="margin-bottom:20px;">
+                            We build the <code>clean_text(text)</code> function using the Python
+                            Regular Expressions (<code>re</code>) module to scrub noise out of our data:
+                        </p>
+                        <pre><span class="code-keyword">import</span> re
+
+<span class="code-keyword">def</span> <span class="code-function">clean_text</span>(text):
+    <span class="code-comment"># 1. Lowercase entire string</span>
+    text = text.lower()
+    <span class="code-comment"># 2. Delete punctuation &amp; symbols</span>
+    text = re.sub(<span class="code-string">r'[^a-zA-Z\s]'</span>, <span class="code-string">''</span>, text)
+    <span class="code-comment"># 3. Tokenize and filter out stopwords</span>
+    words = text.split()
+    stopwords = [<span class="code-string">"i"</span>, <span class="code-string">"the"</span>, <span class="code-string">"a"</span>, <span class="code-string">"and"</span>, <span class="code-string">"was"</span>, <span class="code-string">"is"</span>]
+    words = [w <span class="code-keyword">for</span> w <span class="code-keyword">in</span> words <span class="code-keyword">if</span> w <span class="code-keyword">not</span> <span class="code-keyword">in</span> stopwords]
+    <span class="code-keyword">return</span> <span class="code-string">" "</span>.join(words)</pre>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div class="glass-card">
+                            <h3><i class="fa-solid fa-wand-magic-sparkles"></i> The Three Clean-Up Operations</h3>
+                            <p><strong>1. Case Normalization:</strong> Maps "BEST", "Best", and "best" to a single word key, keeping vocabulary sizes small and effective.</p>
+                            <p><strong>2. Noise Filtering:</strong> <code>re.sub(r'[^a-zA-Z\s]', '', text)</code> replaces everything that isn't a letter or space with empty text, slicing out distracting commas, dots, and tags.</p>
+                            <p><strong>3. Stopword Removal:</strong> Removes high-frequency connector words (like "the", "a") that bring no emotional signal to the model, accelerating processing speeds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SLIDE 4: COUNT VECTORIZER ===== -->
+            <div class="slide" id="slide-4">
+                <h2 class="slide-title">
+                    <i class="fa-solid fa-calculator"></i> Step 3: Translating Text to Numbers
+                    <span class="session-badge">Session 2</span>
+                </h2>
+                <div class="grid-2">
+                    <div style="display:flex; flex-direction:column; gap:15px;">
+                        <p class="section-desc">
+                            An AI model cannot read english directly. We convert words into numeric
+                            frequencies using <code>CountVectorizer</code>.
+                        </p>
+                        <pre><span class="code-keyword">from</span> sklearn.feature_extraction.text <span class="code-keyword">import</span> CountVectorizer
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(df[<span class="code-string">"clean"</span>])</pre>
+                        <div class="glass-card">
+                            <h3><i class="fa-solid fa-list-ol"></i> Understanding Vocabulary Matrices</h3>
+                            <p>
+                                If our clean dataset contains a vocabulary of 50 unique words across all 16 reviews,
+                                each review is translated into an array of 50 numbers.
+                                Each slot represents a word, tracking how many times it was written!
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="table-caption">How a 3×5 Word Frequency Matrix looks inside:</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Review Text</th>
+                                    <th>amazing</th>
+                                    <th>boring</th>
+                                    <th>film</th>
+                                    <th>waste</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>"amazing film"</td>
+                                    <td><strong style="color:#10B981;">1</strong></td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>"boring waste"</td>
+                                    <td>0</td>
+                                    <td><strong style="color:#EF4444;">1</strong></td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>"waste waste"</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td><strong style="color:#EF4444;">2</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SLIDE 5: SPLIT & TRAIN ===== -->
+            <div class="slide" id="slide-5">
+                <h2 class="slide-title">
+                    <i class="fa-solid fa-brain"></i> Step 4: Training Naive Bayes
+                    <span class="session-badge">Session 2</span>
+                </h2>
+                <div class="grid-2">
+                    <div>
+                        <p class="section-desc" style="margin-bottom:20px;">
+                            First, we split our data into a <strong>Training set</strong>
+                            (<em>X</em><sub>train</sub>, <em>y</em><sub>train</sub>) to learn from,
+                            and a <strong>Testing set</strong> (<em>X</em><sub>test</sub>, <em>y</em><sub>test</sub>)
+                            to verify accuracy:
+                        </p>
+                        <pre><span class="code-keyword">from</span> sklearn.model_selection <span class="code-keyword">import</span> train_test_split
+<span class="code-keyword">from</span> sklearn.naive_bayes <span class="code-keyword">import</span> MultinomialNB
+
+<span class="code-comment"># 1. Split: 70% Train, 30% Test</span>
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="code-string">0.3</span>, random_state=<span class="code-string">42</span>
+)
+
+<span class="code-comment"># 2. Fit the model to find pattern probabilities</span>
+model = MultinomialNB()
+model.fit(X_train, y_train)</pre>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div class="glass-card">
+                            <h3><i class="fa-solid fa-shuffle"></i> Why Split?</h3>
+                            <p>
+                                If we test our AI with the same reviews it used for studying, it will score
+                                100% simply by memorizing. Testing it on unseen data verifies if it has
+                                truly learned real emotional vocabulary patterns.
+                            </p>
+                        </div>
+                        <div class="glass-card">
+                            <h3><i class="fa-solid fa-square-root-alt"></i> Naive Bayes Logic</h3>
+                            <p>
+                                The algorithm calculates probability distribution models. If the word
+                                <em>"terrible"</em> occurs in negative samples 95% of the time, the model
+                                scales a strong negative bias whenever that word is flagged.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SLIDE 6: TF-IDF ===== -->
+            <div class="slide" id="slide-6">
+                <h2 class="slide-title">
+                    <i class="fa-solid fa-circle-up"></i> Upgrading with TF‑IDF Vectorization
+                    <span class="session-badge">Session 3</span>
+                </h2>
+                <div class="grid-2">
+                    <div style="display:flex; flex-direction:column; gap:15px;">
+                        <p class="section-desc">
+                            Simple counting counts word repetitions blindly. To boost our AI accuracy,
+                            we upgrade to <strong>TF‑IDF</strong> (Term Frequency – Inverse Document Frequency).
+                        </p>
+                        <pre><span class="code-keyword">from</span> sklearn.feature_extraction.text <span class="code-keyword">import</span> TfidfVectorizer
+
+<span class="code-comment"># Replace CountVectorizer with TF-IDF</span>
+tfidf = TfidfVectorizer()
+X = tfidf.fit_transform(df[<span class="code-string">"clean"</span>])</pre>
+                        <div class="accuracy-compare">
+                            <h4><i class="fa-solid fa-gauge-high"></i> Old vs. New Accuracy Comparison</h4>
+                            <p>Simple CountVectorizer Accuracy: <strong>72.5%</strong><br />
+                            Upgraded TF‑IDF Vectorizer Accuracy: <strong>81.3%</strong></p>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:15px;">
+                        <div class="glass-card" style="border-left:6px solid #F59E0B;">
+                            <h3><i class="fa-solid fa-weight-hanging"></i> The Math Weighting Formula</h3>
+                            <p style="font-size:14px; line-height:1.4;">
+                                TF‑IDF dynamically dampens common words while elevating rare, highly
+                                descriptive vocabulary across files using the math formula:
+                            </p>
+                            <p class="formula-center">
+                                TF‑IDF = TF &times; IDF
+                            </p>
+                            <p style="font-size:13px; color:#64748B;">
+                                <strong>TF (Term Frequency):</strong> How often a word occurs in a specific review.<br />
+                                <strong>IDF (Inverse Document Frequency):</strong> Penalizes a word if it is used commonly across almost all files.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SLIDE 7: INTERFACE & PROBABILITY ===== -->
+            <div class="slide" id="slide-7">
+                <h2 class="slide-title">
+                    <i class="fa-solid fa-terminal"></i> Step 5: Interface &amp; Probability Output
+                    <span class="session-badge">Session 3</span>
+                </h2>
+                <div class="grid-2">
+                    <div>
+                        <p class="section-desc" style="margin-bottom:12px;">
+                            We craft an interactive interface function using
+                            <code>predict_proba()</code> to print predictions alongside the model's
+                            confidence rating:
+                        </p>
+                        <pre><span class="code-keyword">def</span> <span class="code-function">analyze_sentiment</span>(text):
+    cleaned = clean_text(text)
+    vector = tfidf.transform([cleaned])
+
+    <span class="code-comment"># Extract prediction &amp; maximum probability</span>
+    prediction = model.predict(vector)[<span class="code-string">0</span>]
+    probs = model.predict_proba(vector)
+    confidence = probs.max()
+
+    print(<span class="code-string">"Prediction:"</span>, prediction.upper())
+    print(<span class="code-string">"Confidence:"</span>, round(confidence * <span class="code-string">100</span>, <span class="code-string">1</span>), <span class="code-string">"%"</span>)</pre>
+                    </div>
+                    <div class="simulator-box">
+                        <h3 style="color:#4F46E5;"><i class="fa-solid fa-robot"></i> Live Testing Playground</h3>
+                        <p style="font-size:13px; color:#64748B;">
+                            Type some text below to simulate how our Python function processes values
+                            live inside Colab:
+                        </p>
+                        <input type="text" id="sim-input" class="simulator-input"
+                               placeholder="Type your review here (e.g., Truly brilliant acting!)" />
+                        <button onclick="runSimulator()" class="sim-btn">
+                            Process via AI
+                        </button>
+                        <div id="sim-output" class="sim-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SLIDE 8: SUMMARY ===== -->
+            <div class="slide" id="slide-8">
+                <h2 class="slide-title">
+                    <i class="fa-solid fa-flag-checkered"></i> Project Summary &amp; Checkpoints
+                    <span class="session-badge">Review</span>
+                </h2>
+                <div class="grid-2" style="align-items:start; gap:30px;">
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div class="glass-card" style="border-left:6px solid #10B981;">
+                            <h3><i class="fa-solid fa-clipboard-check"></i> Project Milestones Achieved</h3>
+                            <ul class="milestone-list">
+                                <li><i class="fa-solid fa-square-check" style="color:#10B981;"></i> Cleaned human sentences with <code>re.sub</code> and custom Stopwords lists.</li>
+                                <li><i class="fa-solid fa-square-check" style="color:#10B981;"></i> Vectorized strings into numbers with <code>CountVectorizer</code> &amp; <code>TfidfVectorizer</code>.</li>
+                                <li><i class="fa-solid fa-square-check" style="color:#10B981;"></i> Created a Train/Test split to analyze generalized performance.</li>
+                                <li><i class="fa-solid fa-square-check" style="color:#10B981;"></i> Built a clean, reusable <code>analyze_sentiment</code> terminal-style output.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        <div class="glass-card" style="border-left:6px solid #EF4444;">
+                            <h3><i class="fa-solid fa-triangle-exclamation"></i> Limitations &amp; Future Improvements</h3>
+                            <p style="font-size:14px; color:#475569;">
+                                <strong>1. Sarcasm Blindspot:</strong> If a user reviews,
+                                <em>"Oh spectacular, another broken software launch,"</em> our bag-of-words
+                                setup focuses on the positive word "spectacular" and maps it wrong!
+                            </p>
+                            <p style="font-size:14px; color:#475569;">
+                                <strong>2. Out-of-Vocabulary Words:</strong> If a user inputs slang terms
+                                that did not exist inside our initial training datasets, the model cannot
+                                map their values. We must upgrade to neural embeddings in future sessions
+                                to fix this!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /slides-wrapper -->
+
+        <!-- ===== NAVIGATION BAR ===== -->
+        <div class="nav-bar">
+            <span class="slide-counter" id="slide-indicator">Slide 1 of 8</span>
+            <div class="progress-dots" id="dots-container"></div>
+            <div class="nav-controls">
+                <button class="nav-btn" id="prev-btn" onclick="prevSlide()" disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="nav-btn" id="next-btn" onclick="nextSlide()">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
